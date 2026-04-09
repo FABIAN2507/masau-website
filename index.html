@@ -1,0 +1,598 @@
+<!--
+    Sitio web estático para MASAÚ.
+    Este archivo fue generado en colaboración con una herramienta automática.
+    Incluye la información de las sucursales, horarios, categorías de productos y marcas.
+    Para visualizarlo simplemente abre este archivo en tu navegador web.
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MASAÚ | Distribuidora de Productos de Belleza</title>
+    <meta name="description" content="MASAÚ es una distribuidora de productos de belleza con más de 20 años de experiencia. Encuentra maquillaje, skincare, cosméticos, manicure y productos capilares en nuestras tiendas de CDMX y Ecatepec.">
+    <meta name="keywords" content="maquillaje, cosméticos, productos de belleza, MASAÚ, skincare, cabello, uñas, distribuidora, tiendas">
+    <!-- Google Fonts y FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-o8CmDywb6o/hW4T3q2T/5Mh50g3G5z0TH5nphzr8HB/6X4YMxY34G8b6PmfiZVYb5RvrMzA9M7DD8D8ol3prQw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        /* Reset básico */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fefaf6;
+            color: #2d2a2a;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+        h1, h2, h3, h4, .logo {
+            font-family: 'Playfair Display', serif;
+        }
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* Contenedor general */
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(4px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            padding: 16px 0;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #b45f6b;
+        }
+        .brand img {
+            height: 48px;
+            width: 48px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover {
+            color: #9b2e3a;
+        }
+        /* Estilo para dispositivos pequeños: menú hamburguesa */
+        .menu-icon {
+            display: none;
+            font-size: 1.6rem;
+            cursor: pointer;
+        }
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                margin-top: 1rem;
+            }
+            .nav-links.show {
+                display: flex;
+            }
+            .menu-icon {
+                display: block;
+            }
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #fce9e6 0%, #fff2ef 100%);
+            padding: 80px 0;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            color: #9b2e3a;
+            margin-bottom: 1rem;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 1.8rem;
+            color: #4a3a3a;
+        }
+        .btn {
+            display: inline-block;
+            background: #9b2e3a;
+            color: #fff;
+            padding: 12px 28px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background: #7c2530;
+            transform: translateY(-2px);
+        }
+
+        /* Secciones */
+        section {
+            padding: 70px 0;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            color: #9b2e3a;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 3px;
+            background: #e2b6b0;
+            margin: 12px auto 0;
+        }
+
+        /* Tarjetas de tiendas */
+        .stores-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        .store-card {
+            background: #fff;
+            border-radius: 24px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .store-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 30px rgba(0,0,0,0.08);
+        }
+        .store-header {
+            background: #f5e6e2;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        .store-header i {
+            font-size: 2.4rem;
+            color: #b45f6b;
+            margin-bottom: 8px;
+        }
+        .store-header h3 {
+            font-size: 1.5rem;
+            margin-top: 8px;
+        }
+        .store-body {
+            padding: 1.5rem;
+        }
+        .store-body p {
+            margin: 8px 0;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            font-size: 0.9rem;
+        }
+        .store-body p i {
+            color: #b45f6b;
+            width: 20px;
+            margin-top: 3px;
+        }
+        .hours {
+            background: #fef3f0;
+            padding: 12px;
+            border-radius: 16px;
+            margin: 15px 0;
+            font-size: 0.85rem;
+            line-height: 1.3;
+        }
+        .hours span {
+            font-weight: 700;
+        }
+        .btn-small {
+            display: inline-block;
+            margin-top: 10px;
+            font-size: 0.8rem;
+            background: #fff0ec;
+            color: #9b2e3a;
+            padding: 8px 16px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+        .btn-small:hover {
+            background: #f6dad5;
+        }
+
+        /* Categorías y marcas */
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .cat-btn {
+            background: #fff;
+            border: 1px solid #e2b6b0;
+            padding: 8px 24px;
+            border-radius: 40px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .cat-btn.active, .cat-btn:hover {
+            background: #9b2e3a;
+            color: #fff;
+            border-color: #9b2e3a;
+        }
+        .brands-grid {
+            display: none;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1rem;
+        }
+        .brands-grid.active {
+            display: grid;
+        }
+        .brand-item {
+            background: #fff;
+            border: 1px solid #f0d9d4;
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #9b2e3a;
+            font-weight: 500;
+        }
+
+        /* Contacto */
+        #contact .contact-info {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        #contact form {
+            display: grid;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        #contact input, #contact textarea {
+            padding: 10px 16px;
+            border-radius: 6px;
+            border: 1px solid #e2b6b0;
+            font-size: 1rem;
+            width: 100%;
+        }
+        #contact textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        #contact button {
+            background: #9b2e3a;
+            color: #fff;
+            border: none;
+            padding: 12px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        #contact button:hover {
+            background: #7c2530;
+        }
+
+        /* Footer */
+        footer {
+            background: #2d2a2a;
+            color: #f6f2f1;
+            padding: 40px 0 20px;
+        }
+        .footer-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+        .footer-col {
+            flex: 1 1 200px;
+        }
+        .footer-col h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #e2b6b0;
+        }
+        .footer-col ul {
+            list-style: none;
+        }
+        .footer-col li {
+            margin-bottom: 0.5rem;
+        }
+        .footer-col a {
+            color: #f6f2f1;
+            font-size: 0.9rem;
+        }
+        .footer-bottom {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 0.8rem;
+            color: #c8bdbb;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container navbar">
+            <a href="#" class="brand">
+                <img src="logo.png" alt="Logotipo MASAÚ">
+                <span>MASAÚ</span>
+            </a>
+            <nav>
+                <i class="fas fa-bars menu-icon" onclick="toggleMenu()"></i>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#stores">Tiendas</a></li>
+                    <li><a href="#brands">Productos</a></li>
+                    <li><a href="#contact">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="inicio">
+        <div class="container">
+            <h1>Distribuidora de Belleza</h1>
+            <p>Más de 20 años ofreciendo maquillaje, skincare, cosméticos, manicure y productos capilares de las mejores marcas.</p>
+            <a href="#stores" class="btn">Conoce nuestras tiendas</a>
+        </div>
+    </section>
+
+    <!-- Sección de tiendas -->
+    <section id="stores">
+        <div class="container">
+            <h2 class="section-title">Nuestras Tiendas</h2>
+            <div class="stores-grid">
+                <!-- Tienda 1 -->
+                <div class="store-card">
+                    <div class="store-header">
+                        <i class="fas fa-store"></i>
+                        <h3>Plaza Vista Norte</h3>
+                    </div>
+                    <div class="store-body">
+                        <p><i class="fas fa-map-marker-alt"></i>Av. Acueducto 650-Local PA-06 Col. Residencial Zacatenco, Gustavo A. Madero, 07369 Ciudad de México, CDMX</p>
+                        <p><i class="fas fa-phone-alt"></i>55 4952 8611</p>
+                        <div class="hours">
+                            <span>Horario:</span><br>
+                            Jueves a Viernes: 10:30 a.m.–8:30 p.m.<br>
+                            Sábado y Domingo: 11 a.m.–9 p.m.<br>
+                            Lunes a Miércoles: 10:30 a.m.–8:30 p.m.
+                        </div>
+                        <a class="btn-small" href="https://maps.google.com/?q=Av.+Acueducto+650+Local+PA-06+Col.+Residencial+Zacatenco,+CDMX" target="_blank"><i class="fas fa-map"></i> Ver mapa</a>
+                    </div>
+                </div>
+                <!-- Tienda 2 -->
+                <div class="store-card">
+                    <div class="store-header">
+                        <i class="fas fa-store"></i>
+                        <h3>Constitución de la República</h3>
+                    </div>
+                    <div class="store-body">
+                        <p><i class="fas fa-map-marker-alt"></i>Constitución de la República 221, Pradera 1ª Sección, Gustavo A. Madero, 07500 Ciudad de México, CDMX</p>
+                        <p><i class="fas fa-phone-alt"></i>55 4952 8611</p>
+                        <div class="hours">
+                            <span>Horario:</span><br>
+                            Jueves a Viernes: 11 a.m.–8:30 p.m.<br>
+                            Sábado y Domingo: 11 a.m.–9 p.m.<br>
+                            Lunes a Miércoles: 11 a.m.–8:30 p.m.
+                        </div>
+                        <a class="btn-small" href="https://maps.google.com/?q=Constitución+de+la+República+221+Pradera+1+Sección+CDMX" target="_blank"><i class="fas fa-map"></i> Ver mapa</a>
+                    </div>
+                </div>
+                <!-- Tienda 3 -->
+                <div class="store-card">
+                    <div class="store-header">
+                        <i class="fas fa-store"></i>
+                        <h3>Plaza Ecatepec</h3>
+                    </div>
+                    <div class="store-body">
+                        <p><i class="fas fa-map-marker-alt"></i>Vía Morelos 172, Los Laureles, 55090 Ecatepec de Morelos, Méx.</p>
+                        <p><i class="fas fa-phone-alt"></i>55 4952 8611</p>
+                        <div class="hours">
+                            <span>Horario:</span><br>
+                            Lunes a Domingo: 9:30 a.m.–7:30 p.m.
+                        </div>
+                        <a class="btn-small" href="https://maps.google.com/?q=Vía+Morelos+172+Los+Laureles+Ecatepec" target="_blank"><i class="fas fa-map"></i> Ver mapa</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de productos y marcas -->
+    <section id="brands">
+        <div class="container">
+            <h2 class="section-title">Productos y Marcas</h2>
+            <div class="categories">
+                <button class="cat-btn active" data-target="maquillaje">Maquillaje</button>
+                <button class="cat-btn" data-target="skincare">Skincare</button>
+                <button class="cat-btn" data-target="cosmeticos">Cosméticos</button>
+                <button class="cat-btn" data-target="manicure">Manicure</button>
+                <button class="cat-btn" data-target="capilar">Capilar</button>
+            </div>
+            <!-- Listas de marcas por categoría -->
+            <div class="brands-grid active" id="maquillaje">
+                <div class="brand-item">Beauty creation</div>
+                <div class="brand-item">Pink Up</div>
+                <div class="brand-item">Saniye</div>
+                <div class="brand-item">Bissu</div>
+                <div class="brand-item">Sheglam</div>
+                <div class="brand-item">Prosa</div>
+                <div class="brand-item">FavorBeauty</div>
+                <div class="brand-item">Yuya</div>
+                <div class="brand-item">Italia</div>
+                <div class="brand-item">Apple</div>
+            </div>
+            <div class="brands-grid" id="skincare">
+                <div class="brand-item">Bioaqua</div>
+                <div class="brand-item">Sadoe</div>
+                <div class="brand-item">PinkUp</div>
+            </div>
+            <div class="brands-grid" id="cosmeticos">
+                <div class="brand-item">Duo</div>
+                <div class="brand-item">By Apple</div>
+                <div class="brand-item">Princesa</div>
+                <div class="brand-item">Liz</div>
+                <div class="brand-item">PinkUp</div>
+                <div class="brand-item">Nefertiti</div>
+                <div class="brand-item">Andi</div>
+                <div class="brand-item">Bausse</div>
+            </div>
+            <div class="brands-grid" id="manicure">
+                <div class="brand-item">Bissu</div>
+                <div class="brand-item">Guapísima</div>
+                <div class="brand-item">Samsara</div>
+                <div class="brand-item">D’Paola</div>
+                <div class="brand-item">Studio Nails</div>
+            </div>
+            <div class="brands-grid" id="capilar">
+                <div class="brand-item">Shot</div>
+                <div class="brand-item">O’ffarey</div>
+                <div class="brand-item">Nefertiti</div>
+                <div class="brand-item">Kuul</div>
+                <div class="brand-item">Nekane</div>
+                <div class="brand-item">Xiomara</div>
+                <div class="brand-item">Anven</div>
+                <div class="brand-item">Silicare</div>
+                <div class="brand-item">Junio Cosmetic</div>
+                <div class="brand-item">Hidracolor</div>
+                <div class="brand-item">Bidiip</div>
+                <div class="brand-item">Keráctive</div>
+                <div class="brand-item">Increíble</div>
+                <div class="brand-item">Magicolor</div>
+                <div class="brand-item">Tec Italy</div>
+                <div class="brand-item">Hidra</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de contacto e interés comercial -->
+    <section id="contact">
+        <div class="container">
+            <!-- Sección de contacto actualizada para enfocarse en productos y promociones -->
+            <h2 class="section-title">Más información y promociones</h2>
+            <div class="contact-info">
+                <p>¿Buscas más información sobre nuestros productos o deseas enterarte de nuestras promociones? Contáctanos para conocer nuestras novedades y ofertas especiales. ¡Estamos para ayudarte!</p>
+            </div>
+            <form onsubmit="enviarFormulario(event)">
+                <input type="text" name="name" placeholder="Nombre" required>
+                <input type="email" name="email" placeholder="Correo electrónico" required>
+                <input type="text" name="subject" placeholder="Asunto" required>
+                <textarea name="message" placeholder="Mensaje" required></textarea>
+                <button type="submit">Enviar mensaje</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h4>MASAÚ</h4>
+                <p>Distribuidora de productos de belleza con más de 20 años de experiencia, ofreciendo las mejores marcas de maquillaje, skincare, cosméticos, manicure y cuidado capilar.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Enlaces rápidos</h4>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#stores">Tiendas</a></li>
+                    <li><a href="#brands">Productos</a></li>
+                    <li><a href="#contact">Contacto</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contacto</h4>
+                <ul>
+                    <li><i class="fas fa-phone-alt"></i> 55 4952 8611</li>
+                    <li><i class="fas fa-envelope"></i> contacto@masau.com.mx</li>
+                    <li><i class="fas fa-map-marker-alt"></i> CDMX y Ecatepec</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2026 MASAÚ. Todos los derechos reservados.
+        </div>
+    </footer>
+
+    <!-- JavaScript para interactividad básica -->
+    <script>
+        // Encapsular la lógica cuando el DOM esté cargado completamente
+        document.addEventListener('DOMContentLoaded', function () {
+            // Menú desplegable en móviles
+            window.toggleMenu = function () {
+                const nav = document.getElementById('navLinks');
+                nav.classList.toggle('show');
+            };
+
+            // Filtrado de marcas por categoría
+            const catButtons = document.querySelectorAll('.cat-btn');
+            const brandsGrids = document.querySelectorAll('.brands-grid');
+            catButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Quitar clase activa de todos los botones
+                    catButtons.forEach(b => b.classList.remove('active'));
+                    // Ocultar todas las grids
+                    brandsGrids.forEach(grid => grid.classList.remove('active'));
+                    // Activar el botón actual
+                    btn.classList.add('active');
+                    // Mostrar la grid correspondiente
+                    const target = btn.getAttribute('data-target');
+                    document.getElementById(target).classList.add('active');
+                });
+            });
+
+            // Función de envío de formulario (solo muestra alerta, no envía datos reales)
+            window.enviarFormulario = function (e) {
+                e.preventDefault();
+                alert('¡Gracias por contactarnos! Nos pondremos en contacto contigo a la brevedad.');
+                e.target.reset();
+            };
+        });
+    </script>
+</body>
+</html>
